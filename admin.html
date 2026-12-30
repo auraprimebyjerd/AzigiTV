@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AZIGI TV — Admin Dashboard</title>
+<meta name="theme-color" content="#050505" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505;
+    --bg-2:#0b0b0b;
+    --surface:#101010;
+    --surface-2:#171514;
+    --orange:#FF6A00;
+    --orange-2:#FF8A1F;
+    --gold:#D9B26B;
+    --text:#FFFFFF;
+    --text-dim:#A7A7A7;
+    --text-faint:#6F6F6F;
+    --border:rgba(255,255,255,0.09);
+    --border-orange:rgba(255,106,0,0.38);
+    --danger:#FF4D4F;
+    --success:#2ECC71;
+    --radius-lg:18px;
+    --radius-md:13px;
+    --radius-sm:9px;
+    --ease:cubic-bezier(.16,.8,.3,1);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.02em;}
+  button,input,textarea,select{font-family:inherit;}
+  a{color:inherit;text-decoration:none;}
+  :focus-visible{outline:2px solid var(--orange-2);outline-offset:2px;}
+
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(5,5,5,0.85);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{
+    max-width:1220px;margin:0 auto;padding:0 20px;height:66px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:0.02em;white-space:nowrap;}
+  .brand-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--gold));box-shadow:0 0 12px rgba(255,106,0,0.65);}
+  .brand-badge{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange-2);border:1px solid var(--border-orange);padding:3px 8px;border-radius:999px;background:rgba(255,106,0,0.08);}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    font-weight:600;font-size:13px;padding:10px 16px;border-radius:999px;
+    border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);
+    cursor:pointer;transition:all .18s var(--ease);white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--border-orange);background:rgba(255,106,0,0.08);transform:translateY(-1px);}
+  .btn:disabled{opacity:0.45;cursor:not-allowed;transform:none;}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--orange) 0%,var(--orange-2) 100%);
+    color:#0a0500;border-color:transparent;font-weight:700;
+    box-shadow:0 6px 20px rgba(255,106,0,0.28);
+  }
+  .btn-primary:hover{box-shadow:0 10px 26px rgba(255,106,0,0.42);background:linear-gradient(135deg,var(--orange-2) 0%,var(--orange) 100%);}
+  .btn-danger{color:#ff8f90;border-color:rgba(255,77,79,0.28);background:rgba(255,77,79,0.06);}
+  .btn-danger:hover{background:rgba(255,77,79,0.16);border-color:rgba(255,77,79,0.5);}
+  .btn-sm{padding:7px 12px;font-size:12px;border-radius:8px;}
+
+  .shell{max-width:1220px;margin:0 auto;padding:24px 20px 64px;}
+
+  .stats-row{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px;
+  }
+  @media(min-width:760px){.stats-row{grid-template-columns:repeat(4,1fr);}}
+  .stat-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px 18px;
+  }
+  .stat-label{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);}
+  .stat-value{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;margin-top:6px;color:var(--text);}
+  .stat-sub{font-size:12px;color:var(--text-dim);margin-top:2px;}
+
+  .tabs{
+    display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;
+    border-bottom:1px solid var(--border);padding-bottom:12px;
+  }
+  .tab-btn{
+    background:transparent;border:1px solid transparent;color:var(--text-dim);
+    padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .18s var(--ease);
+  }
+  .tab-btn:hover{color:var(--text);background:rgba(255,255,255,0.04);}
+  .tab-btn.active{background:rgba(255,106,0,0.14);border-color:var(--border-orange);color:var(--orange-2);}
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .grid-2{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media(min-width:960px){.grid-2{grid-template-columns:1.1fr 0.9fr;align-items:start;}}
+
+  .card{
+    background:linear-gradient(180deg,var(--surface) 0%,#0c0c0c 100%);
+    border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;
+  }
+  .card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
+  .card-title h2{font-size:19px;}
+  .card-title span{font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;}
+
+  .dropzone{
+    border:2px dashed rgba(255,106,0,0.35);
+    border-radius:var(--radius-md);
+    background:radial-gradient(circle at 50% 0%,rgba(255,106,0,0.1),transparent 65%),var(--bg-2);
+    padding:28px 18px;text-align:center;cursor:pointer;transition:all .2s var(--ease);margin-bottom:18px;
+  }
+  .dropzone:hover,.dropzone.drag{border-color:var(--orange-2);background:rgba(255,106,0,0.09);}
+  .dropzone-icon{
+    width:46px;height:46px;border-radius:50%;margin:0 auto 10px;
+    background:rgba(255,106,0,0.14);border:1px solid var(--border-orange);
+    display:flex;align-items:center;justify-content:center;color:var(--orange-2);
+  }
+  .dropzone p{margin:4px 0;font-size:14px;font-weight:600;}
+  .dropzone small{color:var(--text-dim);font-size:12px;}
+  .file-chip{
+    display:inline-flex;align-items:center;gap:8px;margin-top:10px;
+    background:rgba(255,255,255,0.06);border:1px solid var(--border);
+    border-radius:999px;padding:6px 12px;font-size:12px;color:var(--gold);
+  }
+
+  .field{margin-bottom:14px;}
+  .field-row{display:grid;grid-template-columns:1fr;gap:12px;}
+  @media(min-width:560px){.field-row{grid-template-columns:1fr 1fr;}}
+  label{display:block;font-size:12px;font-weight:600;color:var(--text-dim);margin-bottom:6px;letter-spacing:0.01em;}
+  input[type="text"],input[type="password"],input[type="url"],textarea,select{
+    width:100%;background:var(--bg-2);color:var(--text);
+    border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:10px 12px;font-size:13.5px;transition:border-color .18s var(--ease);
+  }
+  input:focus,textarea:focus,select:focus{border-color:var(--orange-2);outline:none;}
+  textarea{min-height:82px;resize:vertical;line-height:1.5;}
+  .hint{font-size:11.5px;color:var(--text-faint);margin-top:5px;line-height:1.45;}
+
+  .preview-box{
+    aspect-ratio:16/9;background:#070707;border:1px solid var(--border);
+    border-radius:var(--radius-md);overflow:hidden;
+    display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:13px;
+  }
+  .preview-box video,.preview-box img,.preview-box iframe{width:100%;height:100%;object-fit:cover;border:0;display:block;}
+
+  .progress-wrap{margin-top:14px;display:none;}
+  .progress-wrap.show{display:block;}
+  .progress-bar{height:8px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
+  .progress-label{font-size:12px;color:var(--text-dim);margin-top:6px;font-family:'Space Mono',monospace;}
+
+  .media-list{display:flex;flex-direction:column;gap:12px;}
+  .media-item{
+    display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;
+    background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px;
+    transition:border-color .18s var(--ease);
+  }
+  @media(max-width:540px){.media-item{grid-template-columns:1fr;}}
+  .media-item:hover{border-color:var(--border-orange);}
+  .media-item-thumb{
+    aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#050505;
+    display:flex;align-items:center;justify-content:center;color:var(--orange-2);font-size:11px;font-family:'Space Mono',monospace;
+  }
+  .media-item-thumb img,.media-item-thumb video{width:100%;height:100%;object-fit:cover;}
+  .media-item-info h3{font-size:15px;margin-bottom:4px;}
+  .media-item-info p{margin:0 0 6px;font-size:12.5px;color:var(--text-dim);line-height:1.45;}
+  .media-item-meta{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--gold);word-break:break-all;}
+  .media-item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+
+  .status-pill{
+    display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;
+    font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--text-dim);
+  }
+  .status-pill.connected{color:var(--success);border-color:rgba(46,204,113,0.4);background:rgba(46,204,113,0.08);}
+  .status-dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+
+  .code-out{
+    width:100%;min-height:260px;background:#070707;color:#e8e8e8;
+    border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;
+    font-family:'Space Mono',monospace;font-size:12px;line-height:1.55;resize:vertical;
+  }
+
+  .toast{
+    position:fixed;right:20px;bottom:20px;z-index:100;
+    background:#171514;border:1px solid var(--border-orange);color:var(--text);
+    padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500;
+    box-shadow:0 16px 36px rgba(0,0,0,0.55);
+    opacity:0;transform:translateY(12px);pointer-events:none;transition:all .24s var(--ease);
+    max-width:340px;
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+  .toast.error{border-color:rgba(255,77,79,0.6);}
+  .toast.success{border-color:rgba(46,204,113,0.6);}
+
+  .empty-state{
+    text-align:center;padding:34px 16px;color:var(--text-dim);
+    border:1px dashed var(--border);border-radius:var(--radius-md);font-size:13.5px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>AZIGI TV</span>
+      <span class="brand-badge">Admin</span>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill" id="ghStatusPill"><span class="status-dot"></span><span id="ghStatusText">Local Mode</span></span>
+      <button class="btn" id="btnCopyJson" type="button">Copy JSON</button>
+      <button class="btn btn-primary" id="btnDownloadJson" type="button">Download content.json</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="stats-row" aria-label="Dashboard summary">
+    <div class="stat-card">
+      <div class="stat-label">Total Media</div>
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-sub">Published in gallery</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Videos</div>
+      <div class="stat-value" id="statVideos">0</div>
+      <div class="stat-sub">MP4 / WebM / YouTube</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Photos</div>
+      <div class="stat-value" id="statImages">0</div>
+      <div class="stat-sub">JPG / PNG / WebP</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Channels</div>
+      <div class="stat-value" id="statChannels">0</div>
+      <div class="stat-sub">Telegram &amp; WhatsApp</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Admin sections">
+    <button class="tab-btn active" type="button" data-tab="upload">Upload Media</button>
+    <button class="tab-btn" type="button" data-tab="library">Media Library</button>
+    <button class="tab-btn" type="button" data-tab="site">Site Text &amp; Links</button>
+    <button class="tab-btn" type="button" data-tab="github">GitHub Sync</button>
+  </nav>
+
+  <!-- ============ TAB: UPLOAD ============ -->
+  <section class="panel active" id="tab-upload">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <h2>Add New Video or Photo</h2>
+          <span id="formModeLabel">New Item</span>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose video or image file">
+          <div class="dropzone-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p>Tap or drag a video / image here</p>
+          <small>Supports .mp4, .mov, .webm, .jpg, .png, .webp (GitHub API limit: ~25 MB per file)</small>
+          <div id="selectedFileChip"></div>
+          <input type="file" id="fileInput" accept="video/*,image/*" hidden />
+        </div>
+
+        <form id="mediaForm">
+          <input type="hidden" id="editId" value="" />
+          <div class="field-row">
+            <div class="field">
+              <label for="mediaType">Type</label>
+              <select id="mediaType">
+                <option value="video">Video</option>
+                <option value="image">Photo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mediaTag">Badge Tag</label>
+              <input type="text" id="mediaTag" placeholder="Video / Trending / Photo" value="Video" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mediaDate">Label / Date</label>
+              <input type="text" id="mediaDate" placeholder="Featured Clip" value="Latest Drop" />
+            </div>
+            <div class="field">
+              <label for="mediaTitle">Title</label>
+              <input type="text" id="mediaTitle" placeholder="AZIGI TV Highlight #3" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mediaCaption">Caption</label>
+            <textarea id="mediaCaption" placeholder="Write the caption that appears under this clip on your landing page."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="mediaSrc">File Path or URL (auto-filled when you pick a file)</label>
+            <input type="text" id="mediaSrc" placeholder="VID_20261230.mp4 or https://youtube.com/watch?v=..." />
+            <div class="hint">For YouTube embeds, paste the normal watch link. For GitHub files, use the filename or folder path (e.g. <code>media/clip.mp4</code>).</div>
+          </div>
+
+          <div class="field">
+            <label for="mediaPoster">Poster Thumbnail URL (optional, videos only)</label>
+            <input type="text" id="mediaPoster" placeholder="cover-1.jpg" />
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn btn-primary" type="submit" id="btnSaveMedia">Add to Library</button>
+            <button class="btn" type="button" id="btnUploadToGithub" disabled>Upload &amp; Publish to GitHub</button>
+            <button class="btn" type="button" id="btnResetForm">Clear</button>
+          </div>
+
+          <div class="progress-wrap" id="uploadProgress">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-label" id="progressLabel">Preparing upload...</div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>Live Card Preview</h2>
+          <span>azigitv.xyz</span>
+        </div>
+        <div class="preview-box" id="previewBox">Select a file or enter a URL to preview</div>
+        <div style="margin-top:16px;">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.08em;" id="prevMeta">LATEST DROP</div>
+          <h3 style="font-size:18px;margin-top:6px;" id="prevTitle">Your Video Title</h3>
+          <p style="margin:8px 0 0;font-size:13.5px;color:var(--text-dim);line-height:1.55;" id="prevCaption">Your caption preview will appear here as you type.</p>
+        </div>
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim);line-height:1.55;">
+          <strong style="color:var(--text);">Quick tip:</strong> Without GitHub Sync connected, you can still add/edit items here, preview local videos immediately, and tap <strong>Download content.json</strong> to update your repo manually.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: LIBRARY ============ -->
+  <section class="panel" id="tab-library">
+    <div class="card">
+      <div class="card-title">
+        <h2>Manage Media Items</h2>
+        <button class="btn btn-sm" type="button" id="btnFilterToggle">Show: All</button>
+      </div>
+      <div class="media-list" id="mediaList"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: SITE TEXT & LINKS ============ -->
+  <section class="panel" id="tab-site">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <h2>Hero &amp; Community Copy</h2>
+          <span>content.json</span>
+        </div>
+        <div class="field">
+          <label for="heroLine1">Hero Line 1</label>
+          <input type="text" id="heroLine1" />
+        </div>
+        <div class="field">
+          <label for="heroLine2">Hero Line 2</label>
+          <input type="text" id="heroLine2" />
+        </div>
+        <div class="field">
+          <label for="heroLine3">Hero Line 3 (Orange Accent)</label>
+          <input type="text" id="heroLine3" />
+        </div>
+        <div class="field">
+          <label for="heroSubtitle">Hero Subtitle</label>
+          <textarea id="heroSubtitle"></textarea>
+        </div>
+        <div class="field">
+          <label for="ctaHeading">CTA Banner Heading</label>
+          <input type="text" id="ctaHeading" />
+        </div>
+        <div class="field">
+          <label for="ctaSubtitle">CTA Banner Subtitle</label>
+          <textarea id="ctaSubtitle"></textarea>
+        </div>
+        <button class="btn btn-primary" type="button" id="btnSaveSiteCopy">Save Site Copy</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>Channel Links</h2>
+          <span>Telegram / WhatsApp</span>
+        </div>
+        <div id="linksEditor"></div>
+        <button class="btn btn-primary" type="button" id="btnSaveLinks" style="margin-top:6px;">Save Channel Links</button>
+
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+          <div class="card-title" style="margin-bottom:10px;">
+            <h2 style="font-size:16px;">Generated content.json</h2>
+            <span id="jsonBytes">0 KB</span>
+          </div>
+          <textarea class="code-out" id="jsonOutput" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: GITHUB SYNC ============ -->
+  <section class="panel" id="tab-github">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <h2>Connect GitHub Repository</h2>
+          <span>Direct Upload</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-dim);line-height:1.55;margin-top:0;">
+          Because GitHub Pages has no server backend, this dashboard uploads videos and updates <code>content.json</code> directly through the GitHub REST API from your browser.
+        </p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ghOwner">GitHub Username / Owner</label>
+            <input type="text" id="ghOwner" placeholder="e.g. azigitv" />
+          </div>
+          <div class="field">
+            <label for="ghRepo">Repository Name</label>
+            <input type="text" id="ghRepo" placeholder="e.g. azigitv.github.io" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ghBranch">Branch</label>
+            <input type="text" id="ghBranch" value="main" />
+          </div>
+          <div class="field">
+            <label for="ghFolder">Media Folder (optional)</label>
+            <input type="text" id="ghFolder" placeholder="leave blank for root, or media" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ghToken">Fine-Grained Personal Access Token (PAT)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_..." />
+          <div class="hint">Grant only <strong>Contents: Read and write</strong> for this single repository. Keep this page private and never commit your token into GitHub.</div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary" type="button" id="btnConnectGh">Test &amp; Load content.json</button>
+          <button class="btn" type="button" id="btnPublishContentJson" disabled>Push content.json to GitHub</button>
+          <button class="btn btn-danger" type="button" id="btnDisconnectGh">Disconnect</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>How to Set Up</h2>
+          <span>3 Steps</span>
+        </div>
+        <ol style="margin:0;padding-left:18px;font-size:13.5px;color:var(--text-dim);line-height:1.7;">
+          <li>Save this file as <code>admin.html</code> in your GitHub repository (next to <code>index.html</code>).</li>
+          <li>On GitHub, go to <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>, select only your AZIGI TV repo, and enable <strong>Contents: Read and write</strong>.</li>
+          <li>Open <code>azigitv.xyz/admin.html</code>, paste your repo details and token, tap <strong>Test &amp; Load content.json</strong>, then upload videos straight from your phone or computer.</li>
+        </ol>
+        <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(255,106,0,0.08);border:1px solid var(--border-orange);font-size:12.5px;color:var(--text-dim);line-height:1.5;">
+          <strong style="color:var(--orange-2);">File size limit:</strong> GitHub's upload API handles files best under <strong>25 MB</strong>. For larger HD videos, host them on YouTube (Unlisted or Public) or Cloudinary and paste the URL in the Upload tab.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const STORAGE_KEY = "azigi_admin_content_v1";
+  const GH_CONFIG_KEY = "azigi_admin_gh_meta_v1";
+
+  const DEFAULT_CONTENT = {
+    hero: {
+      line1: "YOUR ENTERTAINMENT.",
+      line2: "YOUR COMMUNITY.",
+      line3: "YOUR WORLD.",
+      subtitle: "Fresh clips, trending street gist, and live community drops — all in one place.",
+      primaryButtonLabel: "FOLLOW AZIGI TV",
+      primaryButtonLinkKey: "telegram1",
+      secondaryButtonLabel: "JOIN OUR COMMUNITY",
+      secondaryButtonLinkKey: "whatsapp"
+    },
+    mediaSection: {
+      eyebrow: "NOW STREAMING",
+      heading: "VIDEOS, PHOTOS & HIGHLIGHTS",
+      subtitle: "Watch the latest clips, browse event snapshots, and catch the captions behind the moments."
+    },
+    media: [
+      {
+        id: "vid-1",
+        type: "video",
+        tag: "Video",
+        date: "Featured Clip",
+        title: "AZIGI TV Highlight #1",
+        caption: "Latest video drop from the AZIGI TV community — tap Expand for full-screen view.",
+        src: "VID_20261122_014717_364.mp4",
+        poster: ""
+      },
+      {
+        id: "vid-2",
+        type: "video",
+        tag: "Video",
+        date: "Latest Drop",
+        title: "AZIGI TV Highlight #2",
+        caption: "Fresh clip straight from our community channels — join Telegram or WhatsApp for more.",
+        src: "VID-20261121-WA0034.mp4",
+        poster: ""
+      }
+    ],
+    socialsSection: {
+      heading: "CONNECT WITH AZIGI TV",
+      subtitle: "Pick your favorite channel below for daily drops, party updates, and community chats."
+    },
+    ctaBanner: {
+      heading: "JOIN THE COMMUNITY",
+      subtitle: "Tap in with thousands of members on WhatsApp and Telegram for instant updates and exclusive drops.",
+      primaryButtonLabel: "JOIN WHATSAPP",
+      primaryButtonLinkKey: "whatsapp",
+      secondaryButtonLabel: "JOIN TELEGRAM",
+      secondaryButtonLinkKey: "telegram1"
+    },
+    footer: {
+      copyright: "© 2026 AZIGI TV. All Rights Reserved."
+    },
+    links: {
+      telegram1: "https://t.me/+EuTaSfgKE1BhNWNk",
+      telegram2: "https://t.me/+r1RFgHbicegxMmFk",
+      telegram3: "https://t.me/+R83TeM3bo4oxODFk",
+      whatsapp: "https://chat.whatsapp.com/Cd1OKoolJaeCwhDfLSHOfp?s=cl&p=a&iam=2"
+    },
+    platforms: [
+      {key:"telegram1", icon:"telegram", name:"GHGIST TV", caption:"Daily entertainment gist, trending clips, and breaking updates.", cta:"Join", count:null},
+      {key:"telegram2", icon:"telegram", name:"ETW3 PARTY", caption:"Party highlights, nightlife drops, and exclusive event recaps.", cta:"Join", count:null},
+      {key:"telegram3", icon:"telegram", name:"+233 GISTS", caption:"Local culture, viral moments, and nonstop conversations.", cta:"Join", count:null},
+      {key:"whatsapp",  icon:"whatsapp", name:"WhatsApp Community", caption:"Direct group chat for announcements, reactions, and live links.", cta:"Join", count:null}
+    ]
+  };
+
+  let content = loadLocalContent();
+  let selectedFile = null;
+  let localPreviewUrl = null;
+  let libraryFilter = "all";
+  let ghConnected = false;
+  let ghState = { owner: "", repo: "", branch: "main", folder: "", token: "" };
+  const previewUrlMap = {};
+
+  function loadLocalContent(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    }catch(e){}
+    return JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+  }
+
+  function saveLocalContent(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(content));
+    }catch(e){}
+    updateJsonPreview();
+    updateStats();
+  }
+
+  function loadGhMeta(){
+    try{
+      const raw = localStorage.getItem(GH_CONFIG_KEY);
+      if (raw){
+        const parsed = JSON.parse(raw);
+        ghState.owner = parsed.owner || "";
+        ghState.repo = parsed.repo || "";
+        ghState.branch = parsed.branch || "main";
+        ghState.folder = parsed.folder || "";
+        document.getElementById("ghOwner").value = ghState.owner;
+        document.getElementById("ghRepo").value = ghState.repo;
+        document.getElementById("ghBranch").value = ghState.branch;
+        document.getElementById("ghFolder").value = ghState.folder;
+      }
+    }catch(e){}
+  }
+
+  function saveGhMeta(){
+    try{
+      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({
+        owner: ghState.owner,
+        repo: ghState.repo,
+        branch: ghState.branch,
+        folder: ghState.folder
+      }));
+    }catch(e){}
+  }
+
+  let toastTimer;
+  function showToast(msg, kind){
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "toast show" + (kind ? " " + kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3400);
+  }
+
+  function isYouTubeUrl(url){
+    return /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)/i.test(url || "");
+  }
+
+  function toYouTubeEmbed(url){
+    const m = (url || "").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+    return m ? `https://www.youtube.com/embed/${m[1]}` : url;
+  }
+
+  function escapeHtml(str){
+    return String(str || "")
+      .replace(/&/g,"&amp;")
+      .replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;");
+  }
+
+  /* ---------- Tabs ---------- */
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const target = document.getElementById("tab-" + btn.getAttribute("data-tab"));
+      if (target) target.classList.add("active");
+    });
+  });
+
+  /* ---------- Stats & JSON ---------- */
+  function updateStats(){
+    const media = content.media || [];
+    document.getElementById("statTotal").textContent = media.length;
+    document.getElementById("statVideos").textContent = media.filter(m => m.type === "video").length;
+    document.getElementById("statImages").textContent = media.filter(m => m.type === "image").length;
+    document.getElementById("statChannels").textContent = (content.platforms || []).length;
+  }
+
+  function updateJsonPreview(){
+    const pretty = JSON.stringify(content, null, 2);
+    const out = document.getElementById("jsonOutput");
+    if (out) out.value = pretty;
+    const kb = (new Blob([pretty]).size / 1024).toFixed(1);
+    const bytesEl = document.getElementById("jsonBytes");
+    if (bytesEl) bytesEl.textContent = kb + " KB";
+  }
+
+  /* ---------- Live Preview ---------- */
+  function updateLivePreview(){
+    const type = document.getElementById("mediaType").value;
+    const date = document.getElementById("mediaDate").value.trim() || "LATEST DROP";
+    const title = document.getElementById("mediaTitle").value.trim() || "Your Video Title";
+    const caption = document.getElementById("mediaCaption").value.trim() || "Your caption preview will appear here as you type.";
+    const src = document.getElementById("mediaSrc").value.trim();
+    const box = document.getElementById("previewBox");
+
+    document.getElementById("prevMeta").textContent = date.toUpperCase();
+    document.getElementById("prevTitle").textContent = title;
+    document.getElementById("prevCaption").textContent = caption;
+
+    const effectiveSrc = localPreviewUrl || src;
+    if (!effectiveSrc){
+      box.innerHTML = "Select a file or enter a URL to preview";
+      return;
+    }
+    if (type === "video"){
+      if (!localPreviewUrl && isYouTubeUrl(src)){
+        box.innerHTML = `<iframe src="${escapeHtml(toYouTubeEmbed(src))}" allowfullscreen title="${escapeHtml(title)}"></iframe>`;
+      } else {
+        box.innerHTML = `<video controls playsinline src="${escapeHtml(effectiveSrc)}"></video>`;
+      }
+    } else {
+      box.innerHTML = `<img src="${escapeHtml(effectiveSrc)}" alt="${escapeHtml(title)}" />`;
+    }
+  }
+
+  ["mediaType","mediaDate","mediaTitle","mediaCaption","mediaSrc"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateLivePreview);
+    document.getElementById(id).addEventListener("change", updateLivePreview);
+  });
+
+  /* ---------- Dropzone ---------- */
+  const dropzone = document.getElementById("dropzone");
+  const fileInput = document.getElementById("fileInput");
+
+  function sanitizeFilename(name){
+    return name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  }
+
+  function handleSelectedFile(file){
+    if (!file) return;
+    selectedFile = file;
+    if (localPreviewUrl) URL.revokeObjectURL(localPreviewUrl);
+    localPreviewUrl = URL.createObjectURL(file);
+
+    const isVideo = file.type.startsWith("video/") || /\.(mp4|mov|webm|m4v)$/i.test(file.name);
+    document.getElementById("mediaType").value = isVideo ? "video" : "image";
+    document.getElementById("mediaTag").value = isVideo ? "Video" : "Photo";
+
+    const cleanName = sanitizeFilename(file.name);
+    const folder = (document.getElementById("ghFolder").value || "").trim().replace(/^\/+|\/+$/g, "");
+    document.getElementById("mediaSrc").value = folder ? `${folder}/${cleanName}` : cleanName;
+
+    if (!document.getElementById("mediaTitle").value.trim()){
+      const stem = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+      document.getElementById("mediaTitle").value = stem;
+    }
+
+    const mb = (file.size / (1024 * 1024)).toFixed(2);
+    const warn = file.size > 25 * 1024 * 1024 ? " — exceeds 25 MB GitHub API limit" : "";
+    document.getElementById("selectedFileChip").innerHTML = `<span class="file-chip">${escapeHtml(cleanName)} (${mb} MB${warn})</span>`;
+    updateLivePreview();
+  }
+
+  dropzone.addEventListener("click", () => fileInput.click());
+  dropzone.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener("change", (e) => {
+    if (e.target.files && e.target.files[0]) handleSelectedFile(e.target.files[0]);
+  });
+  ["dragenter","dragover"].forEach(evt => {
+    dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+  });
+  ["dragleave","drop"].forEach(evt => {
+    dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove("drag"); });
+  });
+  dropzone.addEventListener("drop", (e) => {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]){
+      handleSelectedFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  /* ---------- Media Form Save ---------- */
+  function buildItemFromForm(){
+    const id = document.getElementById("editId").value || ((document.getElementById("mediaType").value === "video" ? "vid-" : "img-") + Date.now().toString(36));
+    const item = {
+      id,
+      type: document.getElementById("mediaType").value,
+      tag: document.getElementById("mediaTag").value.trim() || (document.getElementById("mediaType").value === "video" ? "Video" : "Photo"),
+      date: document.getElementById("mediaDate").value.trim(),
+      title: document.getElementById("mediaTitle").value.trim(),
+      caption: document.getElementById("mediaCaption").value.trim(),
+      src: document.getElementById("mediaSrc").value.trim()
+    };
+    const poster = document.getElementById("mediaPoster").value.trim();
+    if (item.type === "video") item.poster = poster;
+    return item;
+  }
+
+  function resetForm(){
+    document.getElementById("editId").value = "";
+    document.getElementById("mediaForm").reset();
+    document.getElementById("mediaType").value = "video";
+    document.getElementById("mediaTag").value = "Video";
+    document.getElementById("mediaDate").value = "Latest Drop";
+    document.getElementById("formModeLabel").textContent = "New Item";
+    document.getElementById("btnSaveMedia").textContent = "Add to Library";
+    document.getElementById("selectedFileChip").innerHTML = "";
+    document.getElementById("uploadProgress").classList.remove("show");
+    selectedFile = null;
+    if (localPreviewUrl){ URL.revokeObjectURL(localPreviewUrl); localPreviewUrl = null; }
+    updateLivePreview();
+  }
+
+  document.getElementById("btnResetForm").addEventListener("click", resetForm);
+
+  document.getElementById("mediaForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const item = buildItemFromForm();
+    if (!item.title){
+      showToast("Please enter a title.", "error");
+      return;
+    }
+    if (localPreviewUrl){
+      previewUrlMap[item.id] = localPreviewUrl;
+      localPreviewUrl = null;
+    }
+    const existingIdx = content.media.findIndex(m => m.id === item.id);
+    if (existingIdx >= 0){
+      content.media[existingIdx] = item;
+      showToast("Media item updated.", "success");
+    } else {
+      content.media.unshift(item);
+      showToast("Added to library. Export or push content.json to go live.", "success");
+    }
+    saveLocalContent();
+    renderLibrary();
+    resetForm();
+  });
+
+  /* ---------- Media Library ---------- */
+  function renderLibrary(){
+    const list = document.getElementById("mediaList");
+    const items = libraryFilter === "all"
+      ? content.media
+      : content.media.filter(m => m.type === libraryFilter);
+
+    if (!items.length){
+      list.innerHTML = `<div class="empty-state">No media items match this filter yet. Add one from the Upload Media tab.</div>`;
+      return;
+    }
+
+    list.innerHTML = items.map((item) => {
+      const idx = content.media.findIndex(m => m.id === item.id);
+      const previewSrc = previewUrlMap[item.id] || item.src;
+      let thumbHtml = item.type === "video" ? "VIDEO" : "PHOTO";
+      if (previewSrc && !isYouTubeUrl(previewSrc)){
+        thumbHtml = item.type === "video"
+          ? `<video muted playsinline preload="metadata" src="${escapeHtml(previewSrc)}"></video>`
+          : `<img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(item.title)}" />`;
+      } else if (isYouTubeUrl(previewSrc)){
+        thumbHtml = "YOUTUBE";
+      }
+      return `
+        <article class="media-item">
+          <div class="media-item-thumb">${thumbHtml}</div>
+          <div class="media-item-info">
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.caption || "No caption yet.")}</p>
+            <div class="media-item-meta">${escapeHtml(item.tag || item.type)} • ${escapeHtml(item.src || "no source")}</div>
+            <div class="media-item-actions">
+              <button class="btn btn-sm" type="button" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>
+              <button class="btn btn-sm" type="button" data-action="up" data-id="${escapeHtml(item.id)}" ${idx === 0 ? "disabled" : ""}>Move Up</button>
+              <button class="btn btn-sm" type="button" data-action="down" data-id="${escapeHtml(item.id)}" ${idx === content.media.length - 1 ? "disabled" : ""}>Move Down</button>
+              <button class="btn btn-sm btn-danger" type="button" data-action="delete" data-id="${escapeHtml(item.id)}">Delete</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("btnFilterToggle").addEventListener("click", (e) => {
+    const order = ["all","video","image"];
+    const next = order[(order.indexOf(libraryFilter) + 1) % order.length];
+    libraryFilter = next;
+    e.target.textContent = "Show: " + (next === "all" ? "All" : next === "video" ? "Videos" : "Photos");
+    renderLibrary();
+  });
+
+  document.getElementById("mediaList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const action = btn.getAttribute("data-action");
+    const id = btn.getAttribute("data-id");
+    const idx = content.media.findIndex(m => m.id === id);
+    if (idx < 0) return;
+
+    if (action === "delete"){
+      content.media.splice(idx, 1);
+      delete previewUrlMap[id];
+      saveLocalContent();
+      renderLibrary();
+      showToast("Item removed from library.", "success");
+    } else if (action === "up" && idx > 0){
+      const tmp = content.media[idx - 1];
+      content.media[idx - 1] = content.media[idx];
+      content.media[idx] = tmp;
+      saveLocalContent();
+      renderLibrary();
+    } else if (action === "down" && idx < content.media.length - 1){
+      const tmp = content.media[idx + 1];
+      content.media[idx + 1] = content.media[idx];
+      content.media[idx] = tmp;
+      saveLocalContent();
+      renderLibrary();
+    } else if (action === "edit"){
+      const item = content.media[idx];
+      document.getElementById("editId").value = item.id;
+      document.getElementById("mediaType").value = item.type;
+      document.getElementById("mediaTag").value = item.tag || "";
+      document.getElementById("mediaDate").value = item.date || "";
+      document.getElementById("mediaTitle").value = item.title || "";
+      document.getElementById("mediaCaption").value = item.caption || "";
+      document.getElementById("mediaSrc").value = item.src || "";
+      document.getElementById("mediaPoster").value = item.poster || "";
+      document.getElementById("formModeLabel").textContent = "Editing Item";
+      document.getElementById("btnSaveMedia").textContent = "Update Item";
+      localPreviewUrl = previewUrlMap[item.id] || null;
+      document.querySelector('[data-tab="upload"]').click();
+      updateLivePreview();
+    }
+  });
+
+  /* ---------- Site Text & Links ---------- */
+  function populateSiteForm(){
+    document.getElementById("heroLine1").value = content.hero.line1 || "";
+    document.getElementById("heroLine2").value = content.hero.line2 || "";
+    document.getElementById("heroLine3").value = content.hero.line3 || "";
+    document.getElementById("heroSubtitle").value = content.hero.subtitle || "";
+    document.getElementById("ctaHeading").value = content.ctaBanner.heading || "";
+    document.getElementById("ctaSubtitle").value = content.ctaBanner.subtitle || "";
+
+    const linksWrap = document.getElementById("linksEditor");
+    linksWrap.innerHTML = (content.platforms || []).map(p => `
+      <div class="field">
+        <label for="link-${escapeHtml(p.key)}">${escapeHtml(p.name)} (${escapeHtml(p.key)})</label>
+        <input type="url" id="link-${escapeHtml(p.key)}" data-link-input="${escapeHtml(p.key)}" value="${escapeHtml(content.links[p.key] || "")}" />
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("btnSaveSiteCopy").addEventListener("click", () => {
+    content.hero.line1 = document.getElementById("heroLine1").value.trim();
+    content.hero.line2 = document.getElementById("heroLine2").value.trim();
+    content.hero.line3 = document.getElementById("heroLine3").value.trim();
+    content.hero.subtitle = document.getElementById("heroSubtitle").value.trim();
+    content.ctaBanner.heading = document.getElementById("ctaHeading").value.trim();
+    content.ctaBanner.subtitle = document.getElementById("ctaSubtitle").value.trim();
+    saveLocalContent();
+    showToast("Site copy saved.", "success");
+  });
+
+  document.getElementById("btnSaveLinks").addEventListener("click", () => {
+    document.querySelectorAll("[data-link-input]").forEach(inp => {
+      const k = inp.getAttribute("data-link-input");
+      content.links[k] = inp.value.trim();
+    });
+    saveLocalContent();
+    showToast("Channel links saved.", "success");
+  });
+
+  /* ---------- Copy / Download JSON ---------- */
+  document.getElementById("btnCopyJson").addEventListener("click", () => {
+    const text = JSON.stringify(content, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(() => showToast("content.json copied to clipboard.", "success")).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy(){
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); showToast("content.json copied.", "success"); }
+      catch(e){ showToast("Copy failed — use Download instead.", "error"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById("btnDownloadJson").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(content, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "content.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Downloaded content.json.", "success");
+  });
+
+  /* ---------- GitHub REST API Helpers ---------- */
+  function setGhConnectedUI(connected){
+    ghConnected = connected;
+    const pill = document.getElementById("ghStatusPill");
+    const txt = document.getElementById("ghStatusText");
+    pill.classList.toggle("connected", connected);
+    txt.textContent = connected ? `Connected: ${ghState.repo}` : "Local Mode";
+    document.getElementById("btnUploadToGithub").disabled = !connected;
+    document.getElementById("btnPublishContentJson").disabled = !connected;
+  }
+
+  function ghHeaders(){
+    return {
+      "Authorization": `Bearer ${ghState.token}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+  }
+
+  async function ghGetFile(path){
+    const url = `https://api.github.com/repos/${encodeURIComponent(ghState.owner)}/${encodeURIComponent(ghState.repo)}/contents/${path}?ref=${encodeURIComponent(ghState.branch)}`;
+    const res = await fetch(url, { headers: ghHeaders() });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`GitHub read failed (${res.status})`);
+    return res.json();
+  }
+
+  async function ghPutFile(path, base64Content, message, existingSha){
+    const url = `https://api.github.com/repos/${encodeURIComponent(ghState.owner)}/${encodeURIComponent(ghState.repo)}/contents/${path}`;
+    const body = { message, content: base64Content, branch: ghState.branch };
+    if (existingSha) body.sha = existingSha;
+    const res = await fetch(url, { method: "PUT", headers: ghHeaders(), body: JSON.stringify(body) });
+    if (!res.ok){
+      const errText = await res.text();
+      throw new Error(`GitHub upload failed (${res.status}): ${errText.slice(0,120)}`);
+    }
+    return res.json();
+  }
+
+  function fileToBase64(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        const idx = res.indexOf(",");
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function utf8ToBase64(str){
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  document.getElementById("btnConnectGh").addEventListener("click", async () => {
+    ghState.owner = document.getElementById("ghOwner").value.trim();
+    ghState.repo = document.getElementById("ghRepo").value.trim();
+    ghState.branch = document.getElementById("ghBranch").value.trim() || "main";
+    ghState.folder = document.getElementById("ghFolder").value.trim().replace(/^\/+|\/+$/g, "");
+    ghState.token = document.getElementById("ghToken").value.trim();
+
+    if (!ghState.owner || !ghState.repo || !ghState.token){
+      showToast("Enter owner, repository name, and token.", "error");
+      return;
+    }
+
+    try{
+      const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(ghState.owner)}/${encodeURIComponent(ghState.repo)}`, { headers: ghHeaders() });
+      if (!repoRes.ok) throw new Error(`Cannot access repo (${repoRes.status})`);
+
+      saveGhMeta();
+      const existing = await ghGetFile("content.json");
+      if (existing && existing.content){
+        const decoded = atob(existing.content.replace(/\n/g, ""));
+        const parsed = JSON.parse(decoded);
+        content = parsed;
+        saveLocalContent();
+        populateSiteForm();
+        renderLibrary();
+        showToast("Connected & loaded content.json from GitHub.", "success");
+      } else {
+        showToast("Connected! No content.json found yet — push to create one.", "success");
+      }
+      setGhConnectedUI(true);
+    }catch(err){
+      setGhConnectedUI(false);
+      showToast(err.message || "GitHub connection failed.", "error");
+    }
+  });
+
+  document.getElementById("btnDisconnectGh").addEventListener("click", () => {
+    ghState.token = "";
+    document.getElementById("ghToken").value = "";
+    setGhConnectedUI(false);
+    showToast("Disconnected from GitHub.");
+  });
+
+  document.getElementById("btnPublishContentJson").addEventListener("click", async () => {
+    if (!ghConnected) return;
+    try{
+      const existing = await ghGetFile("content.json");
+      const b64 = utf8ToBase64(JSON.stringify(content, null, 2));
+      await ghPutFile("content.json", b64, "Update content.json via AZIGI TV Admin", existing ? existing.sha : undefined);
+      showToast("content.json published to GitHub!", "success");
+    }catch(err){
+      showToast(err.message || "Failed to publish content.json.", "error");
+    }
+  });
+
+  document.getElementById("btnUploadToGithub").addEventListener("click", async () => {
+    if (!ghConnected){
+      showToast("Connect GitHub first in the GitHub Sync tab.", "error");
+      return;
+    }
+    const item = buildItemFromForm();
+    if (!item.title){
+      showToast("Please enter a title first.", "error");
+      return;
+    }
+    if (!selectedFile && !item.src){
+      showToast("Select a file or paste a media URL.", "error");
+      return;
+    }
+
+    const prog = document.getElementById("uploadProgress");
+    const fill = document.getElementById("progressFill");
+    const label = document.getElementById("progressLabel");
+    prog.classList.add("show");
+    fill.style.width = "15%";
+
+    try{
+      if (selectedFile){
+        if (selectedFile.size > 25 * 1024 * 1024){
+          throw new Error("File is over 25 MB. Compress it or use a YouTube link.");
+        }
+        const targetPath = item.src;
+        label.textContent = "Encoding file...";
+        const b64 = await fileToBase64(selectedFile);
+        fill.style.width = "45%";
+        label.textContent = `Uploading ${targetPath} to GitHub...`;
+        const existingMedia = await ghGetFile(targetPath);
+        await ghPutFile(targetPath, b64, `Upload ${targetPath} via AZIGI TV Admin`, existingMedia ? existingMedia.sha : undefined);
+      }
+
+      fill.style.width = "75%";
+      label.textContent = "Updating content.json...";
+
+      const existingIdx = content.media.findIndex(m => m.id === item.id);
+      if (existingIdx >= 0) content.media[existingIdx] = item;
+      else content.media.unshift(item);
+
+      const existingJson = await ghGetFile("content.json");
+      await ghPutFile("content.json", utf8ToBase64(JSON.stringify(content, null, 2)), `Add "${item.title}" to content.json`, existingJson ? existingJson.sha : undefined);
+
+      fill.style.width = "100%";
+      label.textContent = "Published! GitHub Pages will rebuild shortly.";
+      saveLocalContent();
+      renderLibrary();
+      showToast("Video uploaded & published to GitHub!", "success");
+      setTimeout(() => resetForm(), 1200);
+    }catch(err){
+      fill.style.width = "0%";
+      label.textContent = "Upload failed.";
+      showToast(err.message || "Upload failed.", "error");
+    }
+  });
+
+  /* ---------- Init ---------- */
+  loadGhMeta();
+  populateSiteForm();
+  renderLibrary();
+  updateStats();
+  updateJsonPreview();
+  updateLivePreview();
+})();
+</script>
+</body>
+</html>
