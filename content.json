@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "line1": "YOUR ENTERTAINMENT.",
+    "line2": "YOUR COMMUNITY.",
+    "line3": "YOUR WORLD.",
+    "subtitle": "Fresh clips, trending street gist, and live community drops — all in one place.",
+    "primaryButtonLabel": "FOLLOW AZIGI TV",
+    "primaryButtonLinkKey": "telegram1",
+    "secondaryButtonLabel": "JOIN OUR COMMUNITY",
+    "secondaryButtonLinkKey": "whatsapp"
+  },
+  "mediaSection": {
+    "eyebrow": "NOW STREAMING",
+    "heading": "VIDEOS, PHOTOS & HIGHLIGHTS",
+    "subtitle": "Watch the latest clips, browse event snapshots, and catch the captions behind the moments."
+  },
+  "media": [
+    {
+      "id": "vid-1",
+      "type": "video",
+      "tag": "Video",
+      "date": "Featured Clip",
+      "title": "AZIGI TV Highlight #1",
+      "caption": "Latest video drop from the AZIGI TV community — tap Expand for full-screen view.",
+      "src": "VID_20261122_014717_364.mp4",
+      "poster": ""
+    },
+    {
+      "id": "vid-2",
+      "type": "video",
+      "tag": "Video",
+      "date": "Latest Drop",
+      "title": "AZIGI TV Highlight #2",
+      "caption": "Fresh clip straight from our community channels — join Telegram or WhatsApp for more.",
+      "src": "VID-20261121-WA0034.mp4",
+      "poster": ""
+    }
+  ],
+  "socialsSection": {
+    "heading": "CONNECT WITH AZIGI TV",
+    "subtitle": "Pick your favorite channel below for daily drops, party updates, and community chats."
+  },
+  "ctaBanner": {
+    "heading": "JOIN THE COMMUNITY",
+    "subtitle": "Tap in with thousands of members on WhatsApp and Telegram for instant updates and exclusive drops.",
+    "primaryButtonLabel": "JOIN WHATSAPP",
+    "primaryButtonLinkKey": "whatsapp",
+    "secondaryButtonLabel": "JOIN TELEGRAM",
+    "secondaryButtonLinkKey": "telegram1"
+  },
+  "footer": {
+    "copyright": "© 2026 AZIGI TV. All Rights Reserved."
+  },
+  "links": {
+    "telegram1": "https://t.me/+EuTaSfgKE1BhNWNk",
+    "telegram2": "https://t.me/+r1RFgHbicegxMmFk",
+    "telegram3": "https://t.me/+R83TeM3bo4oxODFk",
+    "whatsapp": "https://chat.whatsapp.com/Cd1OKoolJaeCwhDfLSHOfp?s=cl&p=a&iam=2"
+  },
+  "platforms": [
+    {
+      "key": "telegram1",
+      "icon": "telegram",
+      "name": "GHGIST TV",
+      "caption": "Daily entertainment gist, trending clips, and breaking updates.",
+      "cta": "Join",
+      "count": null
+    },
+    {
+      "key": "telegram2",
+      "icon": "telegram",
+      "name": "ETW3 PARTY",
+      "caption": "Party highlights, nightlife drops, and exclusive event recaps.",
+      "cta": "Join",
+      "count": null
+    },
+    {
+      "key": "telegram3",
+      "icon": "telegram",
+      "name": "+233 GISTS",
+      "caption": "Local culture, viral moments, and nonstop conversations.",
+      "cta": "Join",
+      "count": null
+    },
+    {
+      "key": "whatsapp",
+      "icon": "whatsapp",
+      "name": "WhatsApp Community",
+      "caption": "Direct group chat for announcements, reactions, and live links.",
+      "cta": "Join",
+      "count": null
+    }
+  ]
+}
